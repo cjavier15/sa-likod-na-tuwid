@@ -1,0 +1,25 @@
+{
+  "name": "Sa Likod na Tuwid",
+  "short_name": "TuwidLikod",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F8F6",
+  "theme_color": "#0F6B52",
+  "description": "Smartwatch-first and iPhone PWA posture coach with guided stretches and daily insights.",
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

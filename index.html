@@ -1,42 +1,445 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sa Likod na Tuwid – Download for Android</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F6B52">
+  <meta name="description" content="Sa Likod na Tuwid — Smartwatch-first posture coach, guided stretches, and lock-screen wellness alerts for Android & iPhone.">
+  <title>Sa Likod na Tuwid — Posture &amp; Watch Wellness Coach</title>
+  <link rel="icon" type="image/png" href="./app/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./app/icons/Icon-180.png">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #F4F8F6; color: #122620; margin: 0; padding: 24px; display: flex; justify-content: center; }
-    .card { max-width: 460px; width: 100%; background: #FFFFFF; border: 1px solid #DCE8E2; border-radius: 20px; padding: 32px 24px; text-align: center; box-shadow: 0 8px 24px rgba(15, 107, 82, 0.08); }
-    h1 { margin: 0 0 8px; font-size: 1.75rem; color: #0F6B52; }
-    p { color: #4F665E; line-height: 1.5; margin: 0 0 24px; }
-    .btn { display: inline-block; width: 100%; box-sizing: border-box; background: #0F6B52; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 20px; border-radius: 12px; font-size: 1rem; }
-    .btn:hover { background: #0B5541; }
-    .steps { text-align: left; background: #F4F8F6; border-radius: 12px; padding: 16px 20px; margin-top: 24px; font-size: 0.92rem; }
-    .steps ol { margin: 8px 0 0; padding-left: 18px; color: #122620; }
-    .steps li { margin-bottom: 6px; }
-    .meta { margin-top: 16px; font-size: 0.82rem; color: #4F665E; }
+    :root {
+      --primary: #0F6B52;
+      --primary-hover: #0B5642;
+      --secondary: #2F8F76;
+      --eucalyptus: #D9F0E6;
+      --bg: #F4F8F6;
+      --card: #FFFFFF;
+      --border: #DCE8E2;
+      --ink: #122620;
+      --muted: #4F665E;
+      --shadow: 0 12px 32px rgba(15, 107, 82, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #E6F4ED 0%, var(--bg) 52%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-frame {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(15, 107, 82, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .logo-frame img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+    }
+
+    .device-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--eucalyptus);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 5vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .panel {
+      margin-top: 22px;
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+      box-shadow: 0 6px 16px rgba(15, 107, 82, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--eucalyptus);
+      border-color: var(--secondary);
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .dual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .desktop-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1.5px solid var(--primary);
+      transition: background 150ms ease;
+    }
+
+    .desktop-secondary:hover {
+      background: var(--eucalyptus);
+    }
+
+    .ios-steps {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .ios-steps-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .step-item + .step-item {
+      margin-top: 10px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .notice-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--eucalyptus);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .text-link-row {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .text-link-row a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .feature-strip {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .feature-chip {
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .feature-chip strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .feature-chip span {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Sa Likod na Tuwid</h1>
-    <p>Wearable posture reminder and stretch coach for Android smartwatches.</p>
-    <a class="btn" href="https://github.com/cjavier15/sa-likod-na-tuwid/releases/latest/download/SaLikodNaTuwid.apk">
-      Download APK for Android
-    </a>
-    <a class="btn" href="./walkthrough.html" style="margin-top: 12px; background: #D9F0E6; color: #0F6B52; border: 1px solid #0F6B52;">
-  Watch Interactive Setup Guide
-</a>
-    <div class="steps">
-      <strong>Quick Install Guide:</strong>
-      <ol>
-        <li>Tap <strong>Download APK</strong> above.</li>
-        <li>Open <code>SaLikodNaTuwid.apk</code> from your Downloads.</li>
-        <li>Allow <em>Install unknown apps</em> if prompted, then tap <strong>Install</strong>.</li>
-        <li>Follow the in-app setup guide to pair your smartwatch.</li>
-      </ol>
-    </div>
-    <div class="meta">Android 7.0+ · Free · 100% On-Device Privacy</div>
+  <main class="shell">
+    <section class="card">
+      <div class="brand-header">
+        <div class="logo-frame">
+          <img src="./app/icons/Icon-180.png" alt="Sa Likod na Tuwid logo">
+        </div>
+        <div class="device-pill" id="device-pill">
+          <span class="dot"></span>
+          <span id="device-label">Posture &amp; Watch Wellness Coach</span>
+        </div>
+        <h1>Sa Likod na Tuwid</h1>
+        <p class="subtitle">
+          Tuwid ang likod, malusog ang katawan. Gentle posture reminders, smartwatch mirroring, and guided stretches.
+        </p>
+      </div>
+
+      <!-- Android View -->
+      <div id="panel-android" class="panel">
+        <a
+          class="btn-primary"
+          href="https://github.com/cjavier15/sa-likod-na-tuwid/releases/latest/download/SaLikodNaTuwid.apk"
+        >
+          Download Android App (.apk)
+        </a>
+        <a class="btn-secondary" href="./walkthrough.html">
+          Watch Interactive Setup Guide
+        </a>
+        <div class="text-link-row">
+          Prefer running in Chrome? <a href="./app/">Or try the Web App</a>
+        </div>
+      </div>
+
+      <!-- iOS / iPhone / iPad View -->
+      <div id="panel-ios" class="panel">
+        <a class="btn-primary" href="./app/">
+          Open iPhone Web App (Free)
+        </a>
+        <div class="ios-steps">
+          <p class="ios-steps-title">Quick 3-Step iPhone Setup</p>
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <span>Tap <strong>Open</strong> above in <strong>Safari</strong>.</span>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <span>Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong> (keep <em>Open as Web App</em> ON).</span>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <span><strong>Open from your Home Screen</strong> to enable lock-screen &amp; Watch Alerts.</span>
+          </div>
+        </div>
+        <a class="btn-secondary" href="./walkthrough.html">
+          Watch Interactive Setup Guide
+        </a>
+        <div class="text-link-row">
+          Installing on an Android phone instead?
+          <a href="https://github.com/cjavier15/sa-likod-na-tuwid/releases/latest/download/SaLikodNaTuwid.apk">Download Android APK</a>
+        </div>
+      </div>
+
+      <!-- Desktop View -->
+      <div id="panel-desktop" class="panel">
+        <div class="dual-grid">
+          <a
+            class="btn-primary"
+            href="https://github.com/cjavier15/sa-likod-na-tuwid/releases/latest/download/SaLikodNaTuwid.apk"
+          >
+            Download Android APK
+          </a>
+          <a class="desktop-secondary" href="./app/">
+            Launch Web App
+          </a>
+        </div>
+        <div class="notice-box">
+          Opening on your phone? Android gets full smartwatch Quick Actions &amp; BLE; iPhone runs natively via Safari Home Screen Web Push.
+        </div>
+        <a class="btn-secondary" href="./walkthrough.html">
+          Watch Interactive Setup Guide
+        </a>
+      </div>
+
+      <div class="feature-strip">
+        <div class="feature-chip">
+          <strong>Watch Alerts</strong>
+          <span>Wear OS &amp; Apple Watch</span>
+        </div>
+        <div class="feature-chip">
+          <strong>Guided Stretches</strong>
+          <span>Voice &amp; posture cues</span>
+        </div>
+        <div class="feature-chip">
+          <strong>100% Free</strong>
+          <span>Local-first privacy</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">Sa Likod na Tuwid &middot; Hybrid Android APK + iOS Web PWA</p>
   </main>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var platform = navigator.platform || '';
+      var maxTouch = navigator.maxTouchPoints || 0;
+
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (platform === 'MacIntel' && maxTouch > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      var androidPanel = document.getElementById('panel-android');
+      var iosPanel = document.getElementById('panel-ios');
+      var desktopPanel = document.getElementById('panel-desktop');
+      var deviceLabel = document.getElementById('device-label');
+
+      if (isIOS) {
+        iosPanel.classList.add('active');
+        deviceLabel.textContent = 'iPhone / iPad Detected · iOS Web PWA Ready';
+      } else if (isAndroid) {
+        androidPanel.classList.add('active');
+        deviceLabel.textContent = 'Android Detected · Native APK Recommended';
+      } else {
+        desktopPanel.classList.add('active');
+        deviceLabel.textContent = 'Desktop Browser · Choose Android APK or Web App';
+      }
+    })();
+  </script>
 </body>
 </html>
