@@ -61,6 +61,7 @@
     if (!('serviceWorker' in window.navigator)) return null;
     const reg = await window.navigator.serviceWorker.register('./push-sw.js', {
       scope: './',
+      updateViaCache: 'none',
     });
     if (reg.installing || reg.waiting) {
       await new Promise((resolve) => {
@@ -280,6 +281,23 @@
     checkinCallback = cb;
   }
 
+  async function forceRefreshPwa() {
+    try {
+      if ('caches' in window) {
+        const keys = await window.caches.keys();
+        await Promise.all(keys.map((key) => window.caches.delete(key)));
+      }
+      if ('serviceWorker' in window.navigator) {
+        const reg = await window.navigator.serviceWorker.getRegistration('./');
+        if (reg && typeof reg.update === 'function') {
+          await reg.update().catch(() => {});
+        }
+      }
+    } catch (_) {}
+    window.location.reload();
+    return true;
+  }
+
   if ('serviceWorker' in window.navigator) {
     window.navigator.serviceWorker.addEventListener('message', (event) => {
       if (event && event.data && event.data.type === 'OPEN_CHECKIN') {
@@ -302,5 +320,6 @@
     playStretchChime,
     downloadTextFile,
     registerCheckinListener,
+    forceRefreshPwa,
   };
 })();
