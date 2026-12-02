@@ -99432,7 +99432,7 @@ a0=a1?"Piliin ang Iyong Access Option":"Choose Your Access Option"
 a3=a.ok
 s=a3.r
 a0=A.u(a0,c,c,c,c,s==null?c:s.c2(B.w),c,c,c)
-s=a1?"Pumili ng standalone reminder plan (\u20b1149) o gamitin ang libreng full app gamit ang aming Custom Smartwatch.":"Try our standalone one-time reminder app or unlock the complete sensor & analytics suite free with our custom smartwatch."
+s=a1?"Pumili ng standalone reminder plan (\u20b199) o gamitin ang libreng full app gamit ang aming Custom Smartwatch.":"Try our standalone one-time reminder app or unlock the complete sensor & analytics suite free with our custom smartwatch."
 r=a3.Q
 q=r==null
 s=A.u(s,c,c,c,c,q?c:r.t7(1.4),c,c,c)
@@ -102991,7 +102991,7 @@ $S:0}
 A.U9.prototype={
 E(a){var s=null,r=A.b9(a),q=A.N(a),p=this.c,o=p.as.a,n=A.aZ(B.KS,r.e,s,16),m=q.ok.x,l=t.p
 m=A.ab(A.b([n,B.k3,A.ac(A.u("Plan & Hardware Tier (Demo Switcher)",1,B.y,s,s,m==null?s:m.c2(B.w),s,s,s),1,s)],l),B.m,B.e,B.f,0,s)
-return A.bZ(r.b,s,A.ai(A.b([m,B.aG,new A.K_("Basic App (One-Time Payment)","\u20b1149 Play/App Store \xb7 Scheduled alerts & pause",o===B.c_,new A.aqD(this),s),B.aG,new A.K_("Custom Smartwatch Bundle",p.as.b+" \xb7 Sensor, stretches & analytics",o===B.b5,new A.aqE(this),s)],l),B.r,B.e,B.f,0,B.p),s,B.qE)}}
+return A.bZ(r.b,s,A.ai(A.b([m,B.aG,new A.K_("Basic App (One-Time Payment)","\u20b199 Play/App Store \xb7 Scheduled alerts & pause",o===B.c_,new A.aqD(this),s),B.aG,new A.K_("Custom Smartwatch Bundle",p.as.b+" \xb7 Sensor, stretches & analytics",o===B.b5,new A.aqE(this),s)],l),B.r,B.e,B.f,0,B.p),s,B.qE)}}
 A.aqD.prototype={
 $0(){this.a.c.qK(B.c_,!0)
 return null},
